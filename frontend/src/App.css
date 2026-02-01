@@ -1,0 +1,35 @@
+.hero{
+    width: 100vw;
+    height: 100vh;
+    background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)), url('https://img.freepik.com/premium-photo/pencil-checking-off-todo-list-3d-rendering-with-blue-background-copy-space_671359-10.jpg');
+    
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.signup{
+    background-color: rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+.signup:hover{
+    background-color: rgba(0,0,0,0);
+    transition: 0.3s;
+}
+.toggler{
+    border:0;
+    background: transparent;
+    color:black;
+}
+.toggler:hover{
+    color:blue
+}
+.afterLoginWallpaper{
+    width: 100vw;
+    height: 100vh;
+    background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)), url('https://img.freepik.com/premium-photo/list-icon-notebook-with-completed-todo-list-3d-render_471402-428.jpg');
+    
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
