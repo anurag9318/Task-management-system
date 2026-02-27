@@ -38,6 +38,7 @@ const Login = () => {
                 localStorage.setItem("token", JSON.stringify(res?.data?.token))
                 localStorage.setItem("Username", JSON.stringify(res?.data?.user.name))
                 nav("/createTodo")
+                
             }else {
                 Swal.fire({
                     title: "Login failed.",
@@ -87,3 +88,4 @@ const Login = () => {
 }
 
 export default Login
+ 

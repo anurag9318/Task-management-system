@@ -1,5 +1,4 @@
 import React from 'react'
-import LoginModal from './LoginModal'
 import { useContext } from 'react'
 import { AppContext } from '../context/context.jsx'
 import { useState } from 'react'
@@ -74,7 +73,7 @@ const Nav = () => {
                             </ul>
                             <form className="d-flex ms-auto">
                                     <h3 className='me-4'>{username}</h3>
-                                    <button className='btn btn-primary me-2'  type="button" onClick={logout}>LogOut</button>
+                                    <button className='btn btn-secondary me-2'  type="button" onClick={logout}>LogOut</button>
                                     
                                 </form></> : <>
                                 <ul className="navbar-nav me-auto mb-2 mb-lg-0">
@@ -102,10 +101,9 @@ const Nav = () => {
                     </div>
                 </div>
             </nav>
-            {/* Modal */}
-            <LoginModal />
         </>
     )
 }
 
 export default Nav
+ 

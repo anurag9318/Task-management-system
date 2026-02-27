@@ -8,13 +8,14 @@ import Login from './login'
 
 import { AppContext } from '../context/context'
 import { useLocation, useNavigate } from 'react-router-dom'
+import WithAuth from '../HOC/WithAuth'
 
 
 const UpdateTodo = () => {
-    const nav= useNavigate()
+    const nav = useNavigate()
     const taskData = useLocation()
-   
-    const { name, status, priority, description, _id } = taskData.state
+
+    const { name, status, priority, description, _id } = taskData.state || []
     const token = JSON.parse(localStorage.getItem("token"))
     // register form Schema --
 
@@ -30,7 +31,7 @@ const UpdateTodo = () => {
         setValue("status", status)
         setValue("priority", priority)
         setValue("description", description)
-    },[])
+    }, [])
 
     const { handleSubmit, register, reset, setValue, formState: { errors } } = useForm({
         resolver: yupResolver(updateTaskSchema)
@@ -79,12 +80,19 @@ const UpdateTodo = () => {
                     <div>
 
                         <h2 className='text-light text-center'> update Todo Task</h2>
-                        <form onSubmit={handleSubmit(handleUpdate)}>
+                        <form onSubmit={handleSubmit(handleUpdate)} autoComplete='off'>
                             <label>Name</label>
                             <input type='text'{...register('name')} className='form-control mb-3' placeholder='Enter your task name' />
                             {errors?.name && <p className='text-danger'>{errors?.name?.message}</p>}
                             <label>status</label>
-                            <input type='text' {...register('status')} className='form-control mb-3' placeholder='Enter your task status' />
+                            <input type='text' list="options" {...register('status')} className='form-control mb-3' placeholder='Enter your task status' />
+                            <datalist id="options">
+                                <option value="pending">pending</option>
+                                <option value="in-progress">in-progress</option>
+                                <option value="end-point">end-point</option>
+                                <option value="completed">completed</option>
+                                <option value="rejected">rejected</option>
+                            </datalist>
                             {errors?.status && <p className='text-danger'>{errors?.status?.message}</p>}
                             <label>priority</label>
                             <input type='text' {...register('priority')} className='form-control mb-3' placeholder='Enter your priority' />
@@ -106,5 +114,5 @@ const UpdateTodo = () => {
     )
 }
 
-export default UpdateTodo
+export default WithAuth(UpdateTodo)
 

@@ -27,7 +27,7 @@ const todoSchema= new mongoose.Schema({
     priority:String,
     description:String,
     username:String,
-    createdAt: Date
-})
+
+},{timestamps:true})
 
 export const todoModel= mongoose.model("to-dos", todoSchema)

@@ -6,11 +6,11 @@ import jwt from 'jsonwebtoken'
 export const registerController = async (req, res) => {
     try {
         const { name, email, password } = req.body
-        const isExist = await userModel.findOne({ email })
+        const isExist = await userModel.findOne({ email }) 
         if (isExist) {
-            return res.status(400).json({
+            return res.status(200).json({
                 success: false,
-                code: 409,
+                code: 409   ,
                 message: "User Already Exist",
                 data: [isExist.name, isExist.email],
                 error: true

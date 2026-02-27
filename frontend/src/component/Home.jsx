@@ -40,7 +40,7 @@ const Home = () => {
                 title: res.statusText,
                 text: res.data.message,
                 icon: "success"
-            })
+            }) 
             reset()
         } catch (error) {
             Swal.fire({
